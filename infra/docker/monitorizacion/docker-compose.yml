@@ -1,0 +1,25 @@
+name: monitorizacion
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    restart: unless-stopped
+    ports:
+      - "10.10.20.50:3001:3001"
+    volumes:
+      - kuma-data:/app/data
+    environment:
+      TZ: Europe/Madrid
+      UPTIME_KUMA_DISABLE_STATS: "true"
+    healthcheck:
+      test: ["CMD", "extra/healthcheck"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  kuma-data:

@@ -1,0 +1,45 @@
+#cloud-config
+# Plantilla de cloud-init para VMs del laboratorio.
+# Sustituir hostname y claves antes de usar; el resto lo aplica crear-vm.sh.
+hostname: srv-ejemplo
+manage_etc_hosts: true
+timezone: Europe/Madrid
+locale: es_ES.UTF-8
+
+users:
+  - name: admin
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICAMBIAR_CLAVE_PUBLICA admin@empresa
+
+package_update: true
+package_upgrade: false
+packages:
+  - qemu-guest-agent
+  - chrony
+  - vim
+  - curl
+  - htop
+  - sudo
+  - rsync
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    permissions: "0644"
+    content: |
+      PermitRootLogin prohibit-password
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      MaxAuthTries 3
+      X11Forwarding no
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent
+  - systemctl enable --now chrony
+  - timedatectl set-timezone Europe/Madrid
+  - systemctl restart ssh
+
+final_message: "VM lista tras $UPTIME segundos"

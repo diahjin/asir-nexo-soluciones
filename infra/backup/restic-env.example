@@ -1,0 +1,15 @@
+# Copiar a /etc/restic/env y completar. Nunca subir este fichero.
+# Permisos: chmod 600 /etc/restic/env
+
+# Repositorio local/NAS (SFTP) o S3
+export RESTIC_REPOSITORY="sftp:backup@10.10.50.20:/srv/restic/nexo"
+export RESTIC_PASSWORD_FILE="/etc/restic/password"
+
+# Solo si se usa S3 (Backblaze B2, MinIO, etc.)
+# export AWS_ACCESS_KEY_ID="CAMBIAR"
+# export AWS_SECRET_ACCESS_KEY="CAMBIAR"
+# export RESTIC_REPOSITORY="s3:s3.eu-central-003.backblazeb2.com/nexo-backup"
+
+# Opciones
+export RESTIC_COMPRESSION="auto"
+export TMPDIR="/var/tmp"

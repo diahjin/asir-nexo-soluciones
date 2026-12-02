@@ -1,0 +1,51 @@
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+restic-env
+**/secrets/*
+!**/secrets/README.md
+
+# --- Evidencias pesadas ---
+docs/evidencias/**/*.mp4
+docs/evidencias/**/*.iso
+docs/evidencias/**/*.vmdk
+docs/evidencias/**/*.qcow2
+docs/evidencias/**/capturas-raw/
+
+# --- Sistemas operativos ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editores ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# --- Python / Node (utilidades de documentación) ---
+__pycache__/
+node_modules/
+.npm/
+.venv/
+
+# --- Terraform / Ansible (si se añaden) ---
+*.tfstate
+*.tfstate.*
+.terraform/
+inventory/hosts.local
+
+# --- Logs y temporales ---
+*.log
+tmp/
+.cache/
+
+# --- Variante documental archivada (no se sube) ---
+_archivo/

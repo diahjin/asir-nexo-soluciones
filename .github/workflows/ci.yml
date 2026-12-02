@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analizar scripts
+        uses: ludeeus/action-shellcheck@2.0.0
+        with:
+          scandir: ./infra
+          severity: warning
+
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v17
+        with:
+          globs: |
+            README.md
+            CONTRIBUTING.md
+            SECURITY.md
+            CHANGELOG.md
+            docs/**/*.md
+
+  yaml:
+    name: YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: yamllint
+        run: pipx run yamllint -c .yamllint infra .github
+
+  compose:
+    name: Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar secretos ficticios
+        run: |
+          mkdir -p infra/docker/web/secrets infra/docker/nextcloud/secrets
+          echo dummy > infra/docker/web/secrets/db_password.txt
+          echo dummy > infra/docker/nextcloud/secrets/db_root.txt
+          echo dummy > infra/docker/nextcloud/secrets/db_pass.txt
+          echo dummy > infra/docker/nextcloud/secrets/nc_admin.txt
+          printf 'REDIS_PASSWORD=dummy\n' > infra/docker/nextcloud/.env
+      - name: Validar stacks
+        run: |
+          docker compose -f infra/docker/web/docker-compose.yml config -q
+          docker compose -f infra/docker/proxy/docker-compose.yml config -q
+          docker compose -f infra/docker/monitorizacion/docker-compose.yml config -q
+          docker compose -f infra/docker/nextcloud/docker-compose.yml config -q
+
+  secrets:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

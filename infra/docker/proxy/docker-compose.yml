@@ -1,0 +1,35 @@
+name: npm
+
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:2.11.3
+    restart: unless-stopped
+    ports:
+      - "10.10.40.10:80:80"
+      - "10.10.40.10:443:443"
+      # Panel solo en la VLAN de gestión. Si no hay segunda interfaz,
+      # usar "127.0.0.1:81:81" y acceder por túnel SSH.
+      - "10.10.10.20:81:81"
+    environment:
+      TZ: Europe/Madrid
+      DISABLE_IPV6: "true"
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:81/api/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks: [dmz]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+volumes:
+  npm-data:
+  npm-letsencrypt:
+
+networks:
+  dmz:
+    driver: bridge

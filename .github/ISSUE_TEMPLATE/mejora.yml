@@ -1,0 +1,42 @@
+name: Mejora o nueva funcionalidad
+description: Propón una mejora documental o técnica para el laboratorio
+title: "[mejora] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema o necesidad
+      description: Qué falta o qué se puede mejorar, y a quién afecta.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Solución planteada y alternativas consideradas.
+    validations:
+      required: true
+  - type: dropdown
+    id: ambito
+    attributes:
+      label: Ámbito
+      options:
+        - Documentación
+        - Red y firewall
+        - Proxmox
+        - Samba AD
+        - DNS/DHCP
+        - Nextcloud
+        - Docker / aplicación
+        - Backups
+        - Monitorización
+        - CI / automatización
+    validations:
+      required: true
+  - type: checkboxes
+    id: adr
+    attributes:
+      label: Impacto en arquitectura
+      options:
+        - label: El cambio requiere un ADR nuevo o actualizar uno existente

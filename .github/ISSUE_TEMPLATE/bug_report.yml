@@ -1,0 +1,43 @@
+name: Error o comportamiento inesperado
+description: Algo del laboratorio no funciona como describe la documentación
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No incluyas credenciales, IPs públicas ni datos personales.
+        Para vulnerabilidades, sigue la política descrita en `SECURITY.md`.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      description: Qué esperabas que ocurriera y qué ocurre realmente.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Ejecutar ...
+        2. Abrir ...
+        3. Ver error ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit
+      placeholder: "1.0.0 / abc1234"
+  - type: textarea
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Host, sistema operativo, versiones de Proxmox/Debian/Docker.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes
+      description: Recorta la salida a lo imprescindible y elimina secretos.
+      render: shell
