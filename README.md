@@ -186,7 +186,7 @@ Dominio público de ejemplo para ACME: `empresa.example` (sustitúyelo por el re
 
 ```bash
 # 1. Clonar y revisar variables
-git clone https://github.com/<usuario>/lab-asir-pyme.git
+git clone https://github.com/diahjin/lab-asir-pyme.git
 cd lab-asir-pyme
 sudo install -m 600 infra/backup/restic-env.example /etc/restic/env   # completar antes de usar
 
